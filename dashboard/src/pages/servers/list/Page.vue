@@ -134,10 +134,24 @@ const toggleSort = () => {
 		</Button>
 	</div>
 
-	<div class="p-5 text-ink-gray-8 flex flex-col gap-4">
+	<div class="p-5 text-ink-gray-8 flex flex-col">
 		<Loader v-if="servers?.list?.loading" />
 
 		<template v-else>
+
+		<div
+			class="row-grid px-4  py-0.5 mb-1 items-center text-sm text-ink-gray-5 bg-surface-gray-1 rounded"
+		>
+			<span />
+			<span>Server</span>
+			<span>Status</span>
+			<span>Plan</span>
+			<span>Region</span>
+			<Button variant="ghost" class="invisible pointer-events-none">
+				<LucideEllipsis class="size-4" />
+			</Button>
+		</div>
+
 			<ServerCard
 				v-for="server in servers.data"
 				:key="server.name"
@@ -154,3 +168,12 @@ const toggleSort = () => {
 		</Button>
 	</div>
 </template>
+
+<style scoped>
+.bordered {
+	@apply border-b dark:border-outline-gray-2;
+}
+.row-grid {
+	@apply grid gap-3 grid-cols-[1.5rem_1fr_0.5fr_0.5fr_0.5fr_auto];
+}
+</style>

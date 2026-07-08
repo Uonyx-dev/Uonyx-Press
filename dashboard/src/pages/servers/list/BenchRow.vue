@@ -139,7 +139,10 @@ const benchOptions = (bench) => [
 	{ label: 'App Marketplace', route: '/apps', icon: LucideStore },
 	{
 		label: 'Bench Actions',
-		route: { name: 'Release Group Detail Actions', params: { name: bench.name } },
+		route: {
+			name: 'Release Group Detail Actions',
+			params: { name: bench.name },
+		},
 		icon: LucideSlidersVertical,
 	},
 	{
@@ -316,6 +319,9 @@ onBeforeUnmount(() => {
 				</router-link>
 
 				<span>{{ data.version }}</span>
+				<span class="capitalize"
+					>{{ data.apps?.slice(1,data.apps.length)?.map((a: any) => a.app).join(', ') }}</span
+				>
 
 				<Dropdown :options="benchOptions(data)">
 					<Button variant="ghost" @click="(e) => e.stopPropagation()">
@@ -434,6 +440,6 @@ onBeforeUnmount(() => {
 }
 
 .row-grid {
-	@apply grid gap-3 grid-cols-[1.5rem_1fr_0.5fr_0.7fr_2rem];
+	@apply grid gap-3 grid-cols-[1.5rem_1fr_0.5fr_0.5fr_0.5fr_auto];
 }
 </style>
